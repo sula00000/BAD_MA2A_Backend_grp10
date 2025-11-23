@@ -7,7 +7,7 @@ namespace BAD_MA2A_Solution_grp10.Controllers
 {
   [ApiController]
   [Route("[controller]")]
-  [Authorize]   // alt kræver login, medmindre AllowAnonymous
+  [Authorize]
   public class MenuController : ControllerBase
   {
     private readonly MenuService serve;

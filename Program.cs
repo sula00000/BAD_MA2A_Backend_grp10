@@ -12,7 +12,7 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ---------------------- SERILOG (OPGAVE B) ----------------------
+// SERILOG (OPGAVE B) 
 builder.Host.UseSerilog((context, services, loggerConfig) =>
 {
     loggerConfig
@@ -21,19 +21,19 @@ builder.Host.UseSerilog((context, services, loggerConfig) =>
         .Enrich.FromLogContext();
 });
 
-// ---------------------- DB CONTEXT ----------------------
+// DB CONTEXT 
 var conString = builder.Configuration.GetConnectionString("FoodAppDB")
                ?? throw new InvalidOperationException("Connection string 'FoodAppDB' not found.");
 
 builder.Services.AddDbContext<FoodAppContext>(options =>
     options.UseSqlServer(conString));
 
-// ---------------------- IDENTITY (OPGAVE A) ----------------------
+// IDENTITY (OPGAVE A) 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<FoodAppContext>()
     .AddDefaultTokenProviders();
 
-// ---------------------- JWT (OPGAVE A) ----------------------
+// JWT (OPGAVE A)
 var jwtSettings = builder.Configuration.GetSection("JWT");
 var key = Encoding.UTF8.GetBytes(jwtSettings["Key"]!);
 
@@ -57,14 +57,13 @@ builder.Services
         };
     });
 
-// ---------------------- SERVICES ----------------------
+// SERVICES
 builder.Services.AddScoped<MenuService>();
-builder.Services.AddScoped<LogService>();   // <-- DETTE ER DET NYE
-
+builder.Services.AddScoped<LogService>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
-// ---------------------- SWAGGER ----------------------
+// SWAGGER 
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "BAD API", Version = "v1" });
@@ -96,9 +95,7 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
-// ---------------------- PIPELINE ----------------------
 
-// Serilog request-logging (valgfri men nice)
 app.UseSerilogRequestLogging();
 
 // Swagger
@@ -135,14 +132,12 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Hvis du vil bruge seeding, kan du slå det til igen:
 SeedDatabase(app);
 await SeedIdentityAsync(app);
 
 app.Run();
 
-// ---------------------- SEED-FUNKTIONER ----------------------
-// (ingen ændringer her – jeg lader dem være som du havde dem)
+// SEED-FUNKTIONER
 static void SeedDatabase(WebApplication app)
 {
     using var scope = app.Services.CreateScope();
