@@ -104,14 +104,5 @@ namespace BAD_MA2A_Solution_grp10.Controllers
       if (!result.Any()) return NotFound();
       return Ok(result);
     }
-
-    // Ekstra query
-    [HttpGet("OrderDetails/{id}")]
-    public IActionResult GetOrderDetails(int id)
-    {
-      var result = serve.GetOrderDetails(id);
-      if (!result.Any()) return NotFound();
-      return Ok(result);
-    }
   }
 }

@@ -24,7 +24,6 @@ namespace BAD_MA2A_Solution_grp10.Data
         {
             base.OnModelCreating(builder);
 
-            // ⭐ Fix til decimal-problem i Rating.Stjerner:
             builder.Entity<Rating>()
                 .Property(r => r.Stjerner)
                 .HasColumnType("decimal(4,2)");

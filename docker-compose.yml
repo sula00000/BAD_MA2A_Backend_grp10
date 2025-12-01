@@ -1,7 +1,51 @@
-version: "3.9"
 services:
-  webapi:
-    image: sulaiman939/assignment1-api:latest   
+  api:
+    container_name: bad_ma2a_solution_grp10_api
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
-      - "5270:8080"   
-    restart: always
+      - "8080:8080"
+    environment:
+      # SQL connection string (matches FoodAppDB in appsettings.json)
+      ConnectionStrings__FoodAppDB: "Server=sqlserver,1433;Database=BADFoodApp;User Id=sa;Password=@test1234;TrustServerCertificate=True;"
+
+      # MongoDB connection (matches LogDb in appsettings.json)
+      LogDb__ConnectionString: "mongodb://mongodb:27017"
+      LogDb__Database: "FoodAppLogs"
+      LogDb__Collection: "apilogs"
+
+      ASPNETCORE_URLS: "http://+:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      mongodb:
+        condition: service_started
+
+  sqlserver:
+    container_name: bad_ma2a_solution_grp10_sql
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "@test1234"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P @test1234 -Q 'select 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mongodb:
+    container_name: bad_ma2a_solution_grp10_mongo
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  sql_data:
+  mongo_data: 

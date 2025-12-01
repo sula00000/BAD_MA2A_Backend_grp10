@@ -108,6 +108,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
+app.UseAuthorization();
+
 
 // LOGGING AF POST / PUT / DELETE (OPGAVE B)
 app.Use(async (context, next) =>
@@ -128,7 +130,6 @@ app.Use(async (context, next) =>
 
     await next();
 });
-app.UseAuthorization();
 
 app.MapControllers();
 

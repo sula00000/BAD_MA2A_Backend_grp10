@@ -1,18 +1,12 @@
 using MongoDB.Bson;
 using MongoDB.Driver;
+using BAD_MA2A_Solution_grp10.Models;
+
+// Opgave C: Dette er log-systemet som giver Admin mulighed for at hente og filtrere Serilog-data fra MongoDB.
+
 
 namespace BAD_MA2A_Solution_grp10.Services
 {
-    public class LogEntryDto
-    {
-        public DateTime Timestamp { get; set; }
-        public string Level { get; set; } = "";
-        public string Message { get; set; } = "";
-        public string? User { get; set; }
-        public string? Method { get; set; }
-        public string? Path { get; set; }
-    }
-
     public class LogService
     {
         private readonly IMongoCollection<BsonDocument> _collection;
